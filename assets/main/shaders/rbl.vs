@@ -3,6 +3,7 @@ attribute vec3 a_normal;    // GLB Normals
 attribute vec2 a_uv0;       // BSP UVs
 attribute vec2 a_texCoord0; // GLB UVs
 attribute vec2 a_uv1;       // BSP Lightmap UVs
+attribute vec4 a_color;     // BSP vertex color (alpha = q3map_alphaMod blend weight)
 
 // libGDX skinning: each is (boneIndex, weight)
 attribute vec2 a_boneWeight0;
@@ -22,13 +23,12 @@ varying vec2 v_uv0;
 varying vec2 v_uv1;
 varying vec3 v_worldPos;
 varying vec3 v_normal;
+varying vec4 v_color;
 
 void main() {
     vec4 pos = vec4(a_position, 1.0);
     vec3 nrm = a_normal;
 
-    // Gated by a uniform: meshes without bone attributes (BSP, rigid GLB parts)
-    // would otherwise read zeros and collapse to the origin.
     if (u_skinned > 0.5) {
         mat4 skin =
             a_boneWeight0.y * u_bones[int(a_boneWeight0.x)] +
@@ -44,4 +44,5 @@ void main() {
     v_normal    = normalize(u_normalMatrix * nrm);
     v_uv0       = a_uv0 + a_texCoord0;
     v_uv1       = a_uv1;
+    v_color     = a_color;
 }

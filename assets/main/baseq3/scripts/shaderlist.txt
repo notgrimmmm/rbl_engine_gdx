@@ -3,3 +3,4 @@ models
 stone
 sky
 misc
+shaderlab_terrain

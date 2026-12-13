@@ -23,15 +23,14 @@ textures/common/clip
     surfaceparm playerclip
 }
 
+textures/common/caulk
+{
+    surfaceparm nodraw
+	surfaceparm nonsolid
+}
+
 textures/common/trigger
 {
 	surfaceparm nodraw
 	surfaceparm nonsolid
-}
-
-textures/common/smooth
-{
-	q3map_nonplanar
-	q3map_nonormalaxis   
-	q3map_shadeAngle 120
 }

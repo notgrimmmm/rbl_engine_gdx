@@ -23,6 +23,9 @@ public class EngineShader implements Disposable {
     // --- Skinning Constants (must match MAX_BONES in rbl.vs) ---
     public static final int MAX_BONES = 64;
 
+    // Models and anything not drawn through BSPRenderer keep the original foliage cutout
+    public static final float MODEL_ALPHA_CUTOUT = 0.25f;
+
     // --- Core Shader ---
     private final ShaderProgram program;
 
@@ -71,6 +74,10 @@ public class EngineShader implements Disposable {
         // Samplers
         program.setUniformi("u_base", 0);
         program.setUniformi("u_lightmap", 1);
+        program.setUniformi("u_layer", 2);
+
+        // Layer blending off by default (BSPRenderer sets it per batch)
+        setLayer(false, 1f, 1f, 1f, 1f, false, 0f, 0f, 0f, MODEL_ALPHA_CUTOUT);
 
         // Fog
         program.setUniformf("u_fogColor", fogColor.r, fogColor.g, fogColor.b, fogColor.a);
@@ -119,6 +126,35 @@ public class EngineShader implements Disposable {
 
     public void setLightGridColor(float r, float g, float b) {
         program.setUniformf("u_lightGridColor", r, g, b);
+    }
+
+    // --- Vertex-alpha layer blending ---
+
+    /**
+     * Surface texture settings, normally derived from a .shader script.
+     *
+     * @param hasLayer     a second texture (unit 2) is blended over the base by vertex alpha
+     * @param baseScale    tcMod scale of the base stage
+     * @param layerScale   tcMod scale of the layer stage
+     * @param layerInvert  weight = 1 - vertex alpha (alphaGen oneMinusVertex)
+     * @param alphaTest    alphaFunc threshold on the weight (0 = off)
+     * @param rampStart    soft ramp start (ramp is off unless rampFull &gt; rampStart)
+     * @param rampFull     soft ramp end
+     * @param baseAlphaTest base texture alpha cutout threshold (0 = solid, no discard)
+     */
+    public void setLayer(boolean hasLayer,
+                         float baseScaleS, float baseScaleT,
+                         float layerScaleS, float layerScaleT,
+                         boolean layerInvert,
+                         float alphaTest, float rampStart, float rampFull,
+                         float baseAlphaTest) {
+        program.setUniformf("u_hasLayer", hasLayer ? 1.0f : 0.0f);
+        program.setUniformf("u_baseScale", baseScaleS, baseScaleT);
+        program.setUniformf("u_layerScale", layerScaleS, layerScaleT);
+        program.setUniformf("u_layerInvert", layerInvert ? 1.0f : 0.0f);
+        program.setUniformf("u_layerAlphaTest", alphaTest);
+        program.setUniformf("u_layerRamp", rampStart, rampFull);
+        program.setUniformf("u_baseAlphaTest", baseAlphaTest);
     }
 
     // --- Skinning Setters ---
