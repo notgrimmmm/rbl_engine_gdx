@@ -6,7 +6,16 @@ textures/misc/grass_02/diffus
 	// engine directives
 	{
 		map textures/misc/grass_02/diffus.tga
-		alphaFunc GE128
+		blendFunc blend
 		cull none
+	}
+}
+textures/misc/dirtWall
+{
+    surfaceparm alphashadow
+	{
+		map textures/misc/dirtWall.png
+		alphaFunc GE2
+		blendFunc blend
 	}
 }

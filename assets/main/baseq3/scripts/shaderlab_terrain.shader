@@ -37,6 +37,12 @@ textures/shaderlab_terrain/dirt_rock_grass
 	}
 }
 
+textures/shaderlab_terrain/grass_other
+{
+	q3map_lightmapBrightness 3.5
+	q3map_shadeAngle 179
+}
+
 textures/shaderlab_terrain/unused_stages
 {
 	{

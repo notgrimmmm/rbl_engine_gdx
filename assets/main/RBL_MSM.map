@@ -6,15 +6,15 @@
 "classname" "worldspawn"
 "_tb_mod" "baseq3"
 "_tb_soft_map_bounds" "none"
-"_tb_textures" "textures/common;textures/misc/grass_01;textures/misc/grass_02;textures/shaderlab_terrain;textures/sky;textures/stone"
+"_tb_textures" "textures/common;textures/misc;textures/misc/grass_01;textures/misc/grass_02;textures/shaderlab_terrain;textures/sky;textures/stone"
 // brush 0
 {
-( -1216 -128 -64 ) ( -1216 -127 -64 ) ( -1216 -128 -63 ) common/proto 0 0 0 1 1
-( -224 -1664 -64 ) ( -224 -1664 -63 ) ( -223 -1664 -64 ) common/proto 0 0 0 1 1
-( -224 -128 -64 ) ( -223 -128 -64 ) ( -224 -127 -64 ) common/proto 0 0 0 1 1
-( 272 128 0 ) ( 272 129 0 ) ( 273 128 0 ) common/proto 0 0 0 1 1
-( 272 1328 832 ) ( 273 1328 832 ) ( 272 1328 833 ) common/proto 0 0 0 1 1
-( 1632 128 832 ) ( 1632 128 833 ) ( 1632 129 832 ) common/proto 0 0 0 1 1
+( -1216 -128 -64 ) ( -1216 -127 -64 ) ( -1216 -128 -63 ) shaderlab_terrain/grass_other 0 0 0 1 1
+( -224 -1664 -64 ) ( -224 -1664 -63 ) ( -223 -1664 -64 ) shaderlab_terrain/grass_other 0 0 0 1 1
+( -224 -128 -64 ) ( -223 -128 -64 ) ( -224 -127 -64 ) shaderlab_terrain/grass_other 0 0 0 1 1
+( 272 128 0 ) ( 272 129 0 ) ( 273 128 0 ) shaderlab_terrain/grass_other 0 0 0 1 1
+( 272 1328 832 ) ( 273 1328 832 ) ( 272 1328 833 ) shaderlab_terrain/grass_other 0 0 0 1 1
+( 1632 128 832 ) ( 1632 128 833 ) ( 1632 129 832 ) shaderlab_terrain/grass_other 0 0 0 1 1
 }
 // brush 1
 {
@@ -69,6 +69,28 @@
 ( 1632 -1664 -1136 ) ( 1632 1328 -1136 ) ( 4432 -1664 -1136 ) common/caulk 0 0 0 1 1
 ( 4432 1328 -1152 ) ( 4432 1328 -1136 ) ( 1632 1328 -1152 ) common/caulk 0 -16 0 1 1
 ( 4432 -1664 -1152 ) ( 4432 -1664 -1136 ) ( 4432 1328 -1152 ) common/caulk 0 -16 0 1 1
+}
+// brush 7
+{
+( -160 -177 0 ) ( -160 -176 0 ) ( -160 -177 1 ) common/proto -15 0 0 1 1
+( -160 -177 0 ) ( -160 -177 1 ) ( -159 -177 0 ) common/proto 0 0 0 1 1
+( -160 -177 0 ) ( -159 -177 0 ) ( -160 -176 0 ) common/proto 0 15 0 1 1
+( -32 -161 256 ) ( -32 -160 256 ) ( -31 -161 256 ) common/proto 0 15 0 1 1
+( -32 -161 16 ) ( -31 -161 16 ) ( -32 -161 17 ) common/proto 0 0 0 1 1
+( 0 -161 16 ) ( 0 -161 17 ) ( 0 -160 16 ) common/proto -15 0 0 1 1
+}
+// brush 8
+{
+patchDef2
+{
+misc/dirtWall
+( 3 3 0 0 0 )
+(
+( ( 0 -160 256 0 -1 ) ( -80 -160 256 -0.5 -1 ) ( -160 -160 256 -1 -1 ) )
+( ( 0 -160 168 0 -0.5 ) ( -80 -160 168 -0.5 -0.5 ) ( -160 -160 168 -1 -0.5 ) )
+( ( 0 -160 0 0 0 ) ( -80 -160 0 -0.5 0 ) ( -160 -160 0 -1 0 ) )
+)
+}
 }
 }
 // entity 1

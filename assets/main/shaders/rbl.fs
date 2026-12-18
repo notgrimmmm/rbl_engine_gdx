@@ -59,7 +59,7 @@ void main() {
     vec4 base = texture2D(u_base, v_uv0 * u_baseScale);
     if (u_baseAlphaTest > 0.0 && base.a < u_baseAlphaTest)
         discard;
-    base.a = 1.0;
+    //base.a = 1.0;
 
     // Vertex-alpha layer blend: layer * w + base * (1 - w)
     if (u_hasLayer > 0.5) {
