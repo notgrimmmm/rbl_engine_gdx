@@ -639,7 +639,7 @@ public class RebelEngineBase implements Disposable{
 
         SHADER.clearLights();
         LIT_MANAGER.refreshLighting(SHADER, delta);
-        //SHADER.addSpotLight(camera.position, 500f, camera.direction, Color.WHITE, 1f, 55);
+        SHADER.renderLights();
         SHADER.bind();
 
         EngineContext.get().AUDIO().setListenerPosition(camera.position.x, camera.position.y, camera.position.z);

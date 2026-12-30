@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.glutils.ShaderProgram;
 import com.badlogic.gdx.math.Matrix3;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 
@@ -49,6 +50,27 @@ public class EngineShader implements Disposable {
     private float fogStart = 10.0f;
     private float fogEnd   = 800.0f;
     private boolean fogEnabled = true;
+    
+    private final Array<ShaderLight> ALL_LIGHTS = new Array<>();
+    
+    public static class ShaderLight {
+        public Vector3 position;
+        public Vector3 direction;
+        public float intensity;
+        public float radius;
+        public float coneAngle;
+        public Color color;
+        
+        public ShaderLight(Vector3 pos, float radius, Vector3 dir,
+                             Color color, float intensity, float coneAngleDegrees){
+            this.position = pos;
+            this.direction = dir;
+            this.radius = radius;
+            this.intensity = intensity;
+            this.coneAngle = coneAngleDegrees;
+            this.color = color;
+        }
+    }
 
     public EngineShader() {
         ShaderProgram.pedantic = false;
@@ -264,8 +286,20 @@ public class EngineShader implements Disposable {
 
         numLights++;
     }
+    
+    public void addShaderLight(ShaderLight value){
+        ALL_LIGHTS.add(value);
+    }
+    
+    public void removeShaderLight(ShaderLight value){
+        ALL_LIGHTS.removeValue(value, true);
+    }
 
-    // --- Getters & Disposal ---
+    public void renderLights(){
+        for (ShaderLight light : ALL_LIGHTS){
+            addSpotLight(light.position, light.radius, light.direction, light.color, light.intensity, light.coneAngle);
+        }
+    }
 
     public ShaderProgram getProgram() {
         return program;

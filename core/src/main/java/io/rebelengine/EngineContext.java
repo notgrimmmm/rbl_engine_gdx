@@ -117,4 +117,13 @@ public class EngineContext {
     public Array<UI_TextInteraction> get_text_interactions(){
         return text_Interactions;
     }
+    
+    //lighting
+    public void addShaderLight(EngineShader.ShaderLight value){
+        instance_engine.SHADER.addShaderLight(value);
+    }
+    
+    public void removeShaderLight(EngineShader.ShaderLight value){
+        instance_engine.SHADER.removeShaderLight(value);
+    }
 }
